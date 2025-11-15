@@ -109,17 +109,23 @@ void initializeBoard(char board[row][col])
 
   for(int i = 0; i < 3; i++) 
   {
-    for(int j = (i + 1) % 2; j < col; j += 2) 
+    for(int j = 0; j < col; j++) 
     {
-      board[i][j] = 'W';
+      if((i+j)%2==1)
+      {
+        board[i][j] = 'W';
+      }
     }
   }
 
-  for(int i = row - 3; i < row; i++) 
+  for(int i = 5; i < row; i++) 
   {
-    for(int j = (i + 1) % 2; j < col; j += 2) 
+    for(int j = 0; j < col; j++) 
     {
-      board[i][j] = 'B';
+      if((i+j)%2==1)
+      {
+        board[i][j] = 'B';
+      }
     }
   }
 }
