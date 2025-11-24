@@ -199,3 +199,23 @@ int ValidMove(char board[row][col], struct move moves, char playerSymbol)
 
     return 0;
 }
+
+// Move piece
+void Move(char board[row][col], struct move moves) 
+{
+    char piece = board[moves.currentRow][moves.currentCol];
+
+    int dRow = moves.desiredRow - moves.currentRow;
+    int dCol = moves.desiredCol - moves.currentCol;
+
+    if((dRow == 2 || dRow == -2) && (dCol == 2 || dCol == -2))
+    {
+        int midRow = moves.currentRow + dRow / 2;
+        int midCol = moves.currentCol + dCol / 2;
+        board[midRow][midCol] = ' '; 
+    }
+
+    board[moves.currentRow][moves.currentCol] = ' ';
+    board[moves.desiredRow][moves.desiredCol] = piece;
+}
+
