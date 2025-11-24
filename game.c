@@ -265,6 +265,43 @@ void game_save(char board[row][col], struct player player1, struct player player
 
     fclose(fp);
 }
+// Load previous game from file
+int load_previous_Game(char board[row][col], struct player *player1, struct player *player2, int *attempt)
+{
+    FILE *fp = fopen(file_name, "r");
+    if(fp == NULL) {
+        printf("No previous game found!\n");
+        return 0;
+    }
+
+    fscanf(fp, "%s %c", player1->name, &player1->symbol);
+    fscanf(fp, "%s %c", player2->name, &player2->symbol);
+    fscanf(fp, "%d", attempt);
+
+    char ch;
+    while((ch = fgetc(fp)) != '\n' && ch != EOF);
+    if(ch == EOF) { fclose(fp); return 0; }
+
+    for(int i = 0; i < row; i++)
+        for(int j = 0; j < col; j++)
+            board[i][j] = ' ';
+
+    for(int i = 0; i < row; i++) {
+        for(int j = 0; j < col; j++) {
+            ch = fgetc(fp);
+            if(ch != ' ' && ch != 'W' && ch != 'B') {
+                
+                if(ch == '\n' || ch == '\r') { j--; continue; }
+            }
+            if((i + j) % 2 == 1) 
+                board[i][j] = (ch == ' ' || ch == '\n' || ch == '\r') ? ' ' : ch;
+        }
+        while((ch = fgetc(fp)) != '\n' && ch != EOF); 
+    }
+
+    fclose(fp);
+    return 1;
+}
 
 
 
