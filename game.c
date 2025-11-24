@@ -133,90 +133,69 @@ void initializeBoard(char board[row][col])
 // Print board
 void printBoard(char board[row][col]) 
 {
-  printf("\n  ");
-  for(int i = 0; i < col; i++) 
-  {
-    printf("%d ", i);
-  }
+  printf("\n    ");
+  for(int i = 0; i < col; i++)
+    printf("%d   ", i);
   printf("\n");
 
   for(int i = 0; i < row; i++) 
   {
-    printf("%d ", i);
+        
+    printf("%d | ", i);
+
     for(int j = 0; j < col; j++) 
     {
-      printf("%c ", board[i][j]);
+      char cell = board[i][j];
+
+      if(cell == ' ')
+        printf(".   ");  
+      else
+        printf("%c   ", cell);
     }
-    printf("\n");
+
+    printf("|\n");
   }
 }
 
 // Validate move
 int ValidMove(char board[row][col], struct move moves, char playerSymbol) 
 {
-  int dRow = moves.desiredRow - moves.currentRow;
-  int dCol = moves.desiredCol - moves.currentCol;
+    int dRow = moves.desiredRow - moves.currentRow;
+    int dCol = moves.desiredCol - moves.currentCol;
 
-  if(moves.desiredRow < 0 || moves.desiredRow >= row || moves.desiredCol < 0 || moves.desiredCol >= col)
-  {
-    return 0;
-  }
+    if(moves.desiredRow < 0 || moves.desiredRow >= row || moves.desiredCol < 0 || moves.desiredCol >= col)
+        return 0;
 
-  if(board[moves.currentRow][moves.currentCol] != playerSymbol)
-  {
-    return 0;
-  }
+    if(board[moves.currentRow][moves.currentCol] != playerSymbol)
+        return 0;
 
-  if(board[moves.desiredRow][moves.desiredCol] != ' ')
-  {
-    return 0;
-  }
+    if(board[moves.desiredRow][moves.desiredCol] != ' ')
+        return 0;
 
-  if(playerSymbol == 'W' && (dRow != 1 && dRow != 2))
-  {
-    return 0;
-  }
+    if(playerSymbol == 'W' && dRow == 1 && (dCol == 1 || dCol == -1))
+        return 1;
 
-  if(playerSymbol == 'B' && (dRow != -1 && dRow != -2))
-  {
-    return 0;
-  }
+    if(playerSymbol == 'B' && dRow == -1 && (dCol == 1 || dCol == -1))
+        return 1;
 
-  if(dCol != 1 && dCol != 2)
-  {
-    return 0;
-  }
 
-  return 1;
-}
-
-// Move piece
-void Move(char board[row][col], struct move moves) 
-{
-  char piece = board[moves.currentRow][moves.currentCol];
-  board[moves.currentRow][moves.currentCol] = ' ';
-  board[moves.desiredRow][moves.desiredCol] = piece;
-}
-
-// Check win condition
-int checkWin(char board[row][col]) 
-{
-  int count_black = 0, count_white = 0;
-
-  for(int i = 0; i < row; i++) 
-  {
-    for(int j = 0; j < col; j++) 
+    if(playerSymbol == 'W' && dRow == 2 && (dCol == 2 || dCol == -2))
     {
-      if(board[i][j] == 'W') 
-      {
-        count_white++;
-      }
-      if(board[i][j] == 'B') 
-      {
-        count_black++;
-      }
-    }
-  }
+        int midRow = moves.currentRow + 1;
+        int midCol = moves.currentCol + (dCol / 2);
 
-  return (count_black == 0 || count_white == 0);
+        if(board[midRow][midCol] == 'B')   
+            return 2; 
+    }
+
+    if(playerSymbol == 'B' && dRow == -2 && (dCol == 2 || dCol == -2))
+    {
+        int midRow = moves.currentRow - 1;
+        int midCol = moves.currentCol + (dCol / 2);
+
+        if(board[midRow][midCol] == 'W')   
+            return 2; 
+    }
+
+    return 0;
 }
