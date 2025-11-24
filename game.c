@@ -218,4 +218,27 @@ void Move(char board[row][col], struct move moves)
     board[moves.currentRow][moves.currentCol] = ' ';
     board[moves.desiredRow][moves.desiredCol] = piece;
 }
+// Check win condition
+int checkWin(char board[row][col]) 
+{
+  int count_black = 0, count_white = 0;
+
+  for(int i = 0; i < row; i++) 
+  {
+    for(int j = 0; j < col; j++) 
+    {
+      if(board[i][j] == 'W') 
+      {
+        count_white++;
+      }
+      if(board[i][j] == 'B') 
+      {
+        count_black++;
+      }
+    }
+  }
+
+  return (count_black == 0 || count_white == 0);
+}
+
 
