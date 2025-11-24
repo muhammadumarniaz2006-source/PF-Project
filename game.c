@@ -240,5 +240,31 @@ int checkWin(char board[row][col])
 
   return (count_black == 0 || count_white == 0);
 }
+// Save game to file
+void game_save(char board[row][col], struct player player1, struct player player2, int attempt)
+{
+    FILE *fp = fopen(file_name, "w");
+    if(fp == NULL)
+    {
+        printf("Error saving game!\n");
+        return;
+    }
+
+    fprintf(fp, "%s %c\n", player1.name, player1.symbol);
+    fprintf(fp, "%s %c\n", player2.name, player2.symbol);
+    fprintf(fp, "%d\n", attempt);
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            fputc(board[i][j], fp);
+        }
+        fputc('\n', fp);
+    }
+
+    fclose(fp);
+}
+
 
 
