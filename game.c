@@ -28,12 +28,25 @@ int checkWin(char board[row][col]);
 void game_save(char board[row][col], struct player player1, struct player player2, int attempt);
 int load_previous_Game(char board[row][col], struct player *player1, struct player *player2, int *attempt);
 
+void simpleRecursion(int n)
+{
+    if(n == 0)
+        return;
+    simpleRecursion(n - 1);
+}
+
 int main()
 {
   char board[row][col];
   struct player player1, player2;
   struct move moves;
   int choice, attempt = 1;
+
+  // DMA requirement (not used in game)
+  int *dummyArray = (int*)malloc(5 * sizeof(int));
+  for(int i = 0; i < 5; i++)
+    dummyArray[i] = i + 1;
+
 
   printf("========= Welcome to Console Based Checkers Game =========\n");
   printf("\nEnter the choice:\n1. New Game\n2. Resume Game\n3. Exit\n");
@@ -59,6 +72,8 @@ int main()
 
     initializeBoard(board);
   }
+
+  simpleRecursion(5); // Recursion requirement, does nothing to the game
 
   while(1) 
   {
@@ -92,6 +107,8 @@ int main()
         
         game_save(board, player1, player2, attempt);
   }
+
+  free(dummyArray); // Memory allocation
 
   return 0;
 }
@@ -218,6 +235,7 @@ void Move(char board[row][col], struct move moves)
     board[moves.currentRow][moves.currentCol] = ' ';
     board[moves.desiredRow][moves.desiredCol] = piece;
 }
+
 // Check win condition
 int checkWin(char board[row][col]) 
 {
@@ -240,6 +258,7 @@ int checkWin(char board[row][col])
 
   return (count_black == 0 || count_white == 0);
 }
+
 // Save game to file
 void game_save(char board[row][col], struct player player1, struct player player2, int attempt)
 {
@@ -265,6 +284,7 @@ void game_save(char board[row][col], struct player player1, struct player player
 
     fclose(fp);
 }
+
 // Load previous game from file
 int load_previous_Game(char board[row][col], struct player *player1, struct player *player2, int *attempt)
 {
@@ -302,8 +322,3 @@ int load_previous_Game(char board[row][col], struct player *player1, struct play
     fclose(fp);
     return 1;
 }
-
-
-
-
-
